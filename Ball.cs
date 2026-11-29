@@ -22,7 +22,7 @@ public class Ball
     public int Speed = 0;
     public int BallRadius = 15;
     // Basically your life system
-    public int AmountOfBall = 5;
+    public int AmountOfBall = 2;
 
     public void Update()
     {
@@ -32,13 +32,12 @@ public class Ball
         DirectionDirector();
         BouncePlayer();
         BounceWall();
-        DebugRotate();
         LostBallCheck();
     }
 
     void StartBall(Boolean start) //starting sequence to send ball
     {
-        if (start == false)
+        if (start == false && AmountOfBall > 0)
         {
             //attaches ball to player
             Ballposition.X = Player.position.X;

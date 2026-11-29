@@ -7,8 +7,8 @@ namespace MohawkGame2D;
 public class Destructables
 {
     // Positioning of Destructable
-    Vector2 Position;
-    Vector2 Length;
+    public Vector2 Position;
+    public Vector2 Length = new Vector2(100, 50);
     // Collision
     float left;
     float right;
@@ -22,23 +22,20 @@ public class Destructables
     // HighScore
     public const int Value = 50;
 
+    public void Setup()
+    {
+        Position.X = 500;
+        Position.Y = 500;
+        Draw.Circle(200, 200, 20);
+    }
+
     public void Update()
     {
-        SetSizes();
-        Collisions();
         DrawDestructables(Position, Length);
+        Collisions();
         Death();
     }
     //draw
-
-    void SetSizes()
-    {
-        Position.X = 200;
-        Position.Y = 200;
-        Length.X = 100;
-        Length.Y = 50;
-    }
-
     // Living and Death
 
     void Death()
@@ -49,11 +46,11 @@ public class Destructables
         }
     }
 
-    void DrawDestructables(Vector2 Pos, Vector2 Length)
+    public void DrawDestructables(Vector2 Pos, Vector2 Length)
     {
         if (IsAlive == true)
         {
-            Draw.SetLineColor(Color.Green);
+            Draw.SetLineColor(Color.Black);
             Draw.SetFillColor(Color.Green);
             Draw.Rectangle(Pos, Length);
         }
