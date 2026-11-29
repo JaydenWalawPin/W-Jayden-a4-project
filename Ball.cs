@@ -22,9 +22,11 @@ public class Ball
     public int Speed = 0;
     public int BallRadius = 15;
     // Basically your life system
-    public int AmountOfBall = 2;
+    public int AmountOfBall = 1;
     public Boolean IsGameLost = false;
     public Boolean HasGameBeenWon = false;
+    // Cheats
+    public Boolean Cheats = false;
 
     public void Update()
     {
@@ -37,6 +39,16 @@ public class Ball
         LostBallCheck();
         CallGameOver();
         InitiateGameOver(IsGameLost);
+        
+
+        // Cheats
+        EnableCheats();
+        if (Cheats == true) 
+        {
+            LivesAdder();
+            DebugRotate();
+            ChangeSize();
+        }
     }
 
     void StartBall(Boolean start) //starting sequence to send ball
@@ -165,6 +177,22 @@ public class Ball
             Ballposition.Y += Speed * Time.DeltaTime;
             Ballposition.X -= Speed * Time.DeltaTime;
         }
+    }
+
+    // Cheats
+
+    void EnableCheats()
+    {
+        if (Input.IsKeyboardKeyPressed(KeyboardKey.Q) == true) { Cheats = true; }
+    }
+    void LivesAdder()
+    {
+        if (Input.IsKeyboardKeyPressed(KeyboardKey.One) == true) { AmountOfBall += 1; }
+    }
+
+    void ChangeSize()
+    {
+        if (Input.IsKeyboardKeyPressed(KeyboardKey.Two) == true) { BallRadius = Random.Integer(0, 50); }
     }
 
     void DebugRotate()

@@ -48,8 +48,8 @@ namespace MohawkGame2D
         public void Update()
         {
             // Determines victory
-            Console.WriteLine(GameWinTrigger);
-            if (GameWinTrigger == 0)
+            //Console.WriteLine(GameWinTrigger);
+            if (GameWinTrigger == 0 && Ball.Cheats == false)
             {
                 Ball.HasGameBeenWon = true;
                 Window.ClearBackground(96, 193, 229);
@@ -57,10 +57,19 @@ namespace MohawkGame2D
                 Text.Draw("You Won!!!", 225, 400);
                 HighScore.update();
             }
+            else if (GameWinTrigger == 0 && Ball.Cheats == true)
+            {
+                Ball.HasGameBeenWon = true;
+                Window.ClearBackground(96, 193, 229);
+                Text.Color = TextColour;
+                Text.Draw("You Cheated!", 225, 400);
+                HighScore.update();
+            }
 
 
             if (Ball.IsGameLost == false && GameWinTrigger > 0) // stops everything if the game is lost / won
             {
+                
                 Window.ClearBackground(96, 193, 229);
                 Player.Update();
                 Ball.Update();
@@ -94,12 +103,6 @@ namespace MohawkGame2D
 
 
         }
-
-        
-            
-        
-
-
     }
 
 }
