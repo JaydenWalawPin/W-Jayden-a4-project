@@ -1,0 +1,103 @@
+﻿using Raylib_cs;
+using System;
+using System.Numerics;
+
+namespace MohawkGame2D;
+
+public class Destructables
+{
+    // Positioning of Destructable
+    Vector2 Position;
+    Vector2 Length;
+    // Collision
+    float left;
+    float right;
+    float top;
+    float bottom;
+
+    // hits
+    public float Hitpoints = 1;
+    public Boolean IsAlive = true;
+
+    // HighScore
+    public const int Value = 50;
+
+    public void Update()
+    {
+        SetSizes();
+        Collisions();
+        DrawDestructables(Position, Length);
+        Death();
+    }
+    //draw
+
+    void SetSizes()
+    {
+        Position.X = 200;
+        Position.Y = 200;
+        Length.X = 100;
+        Length.Y = 50;
+    }
+
+    // Living and Death
+
+    void Death()
+    {
+        if (Hitpoints == 0)
+        {
+            IsAlive = false;
+        }
+    }
+
+    void DrawDestructables(Vector2 Pos, Vector2 Length)
+    {
+        if (IsAlive == true)
+        {
+            Draw.SetLineColor(Color.Green);
+            Draw.SetFillColor(Color.Green);
+            Draw.Rectangle(Pos, Length);
+        }
+    }
+    void Collisions() // determines collision points
+    {
+        left = Position.X;
+        right = Position.X + Length.X;
+        top = Position.Y;
+        bottom = Position.Y + Length.Y;
+    }
+
+    // Collisions ahead. I wanna thank module 3.2 for saving my life. I don't know why my previous code wasn't working, but I already spent 2 hours testing it and I'm tired
+    public bool IsInX(Vector2 Ball) // Detects if Ball has collided with the X of Destructables
+    {
+        if (Ball.X > left && Ball.X < right) 
+        { return true; }
+        else {  return false; }
+    }
+
+    public bool IsInY(Vector2 Ball) // Detects if Ball has collided with the Y of Destructables
+    {
+        if (Ball.Y > top && Ball.Y < bottom) 
+        { return true; }
+        else { return false;  }
+    }
+
+    public bool DestructablesCollision(Vector2 PosOfBall) // General Collision detection
+    {
+        if ((IsInX(PosOfBall) == true) && (IsInY(PosOfBall) == true)) {  return true; }
+        else { return false; }
+    }
+
+    // Bounce
+
+    public string DestructablesBounce(String Direction)
+    {
+        if (Direction == "Up") { return "Down"; }
+        else if (Direction == "Down") { return "Up"; }
+        else if (Direction == "Right") { return "Left"; }
+        else if (Direction == "Left") { return "Right"; }
+        else if (Direction == "UpLeft") { return "DownLeft"; }
+        else if (Direction == "DownLeft") { return "UpLeft"; }
+        else if (Direction == "UpRight") { return "DownRight"; }
+        else { return "UpRight"; }
+    }
+}

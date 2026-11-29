@@ -5,16 +5,23 @@ namespace MohawkGame2D;
 
 public class Ball
 {
-    int debugcontroller = 0;
+    int debugcontroller = 0; // debug feature that controls the ball
+
+    // Adds connections to other classes
     Player Player = new Player();
     Walls Wall = new Walls();
+    Destructables Destructable = new Destructables();
+
+    // Ball position
     public Vector2 Ballposition;
+    // Checks if the game started or not to run the starting sequence
     public Boolean Started = false;
-
+    // Determines direction of the ball
     public string Direction = "none";
-
+    // Ball settings
     public int Speed = 0;
     public int BallRadius = 15;
+    // Basically your life system
     public int AmountOfBall = 5;
 
     public void Update()
@@ -38,6 +45,9 @@ public class Ball
             Ballposition.Y = 650;
 
             //draws ball
+            Draw.LineSize = 1;
+            Draw.LineColor = Color.Red;
+            Draw.LineColor = Color.Red;
             Draw.FillColor = Color.Red;
             Draw.Circle(Ballposition, BallRadius);
 
@@ -64,6 +74,7 @@ public class Ball
         }
     }
 
+    // determines where the ball will go after bouncing on the player
     void BouncePlayer()
     {
         if (Player.HasCollided(Started, Ballposition) == true) //Checks if game started and collision
@@ -73,12 +84,14 @@ public class Ball
         }
     }
 
+    // Determines where the ball will go after bouncing on the walls
     void BounceWall()
     {
         if (Wall.LeftWallCollide(Ballposition) == true) {Direction = Wall.LeftWallDirect(Direction);}
         if (Wall.RightWallCollide(Ballposition) == true) {Direction = Wall.RightWallDirect(Direction);}
         if (Wall.TopWallCollide(Ballposition) == true) {Direction = Wall.TopWallDirect(Direction);}
     }
+    // Determines where the ball will go after bouncing on the destructables
 
     void LostBallCheck()
     {

@@ -13,8 +13,7 @@ namespace MohawkGame2D
         Walls Wall = new Walls();
         Player Player = new Player();
         Ball Ball = new Ball();
-
-        Barriers Barrier = new Barriers();
+        Destructables Destructable = new Destructables();
 
         /// <summary>
         ///     Setup runs once before the game loop begins.
@@ -34,7 +33,16 @@ namespace MohawkGame2D
             Window.ClearBackground(255);
             Player.Update();
             Ball.Update();
-            Barrier.Update();
+            Destructable.Update();
+            //Console.WriteLine(Destructable.DestructablesCollision(Ball.Ballposition)); //debug code
+            // I genuinely don't know why this code doesn't work in the Ball class, it is literally the same code, but I'm so tired, I'm keeping this here
+            // If you (Raph) have the time and could analyse why it didn't work in the Ball class I would be glad, but I know you're busy grading all the other assignments, so it's not nescessary
+            if (Destructable.DestructablesCollision(Ball.Ballposition) == true && Destructable.IsAlive == true) 
+            { 
+                Ball.Direction = Destructable.DestructablesBounce(Ball.Direction);
+                Destructable.Hitpoints -= 1;
+            }
+
         }
     }
 
