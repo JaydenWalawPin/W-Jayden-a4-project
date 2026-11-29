@@ -13,8 +13,8 @@ Right Click - Throws the Game
 ![Gameplay](ArkaVoidGameplay.gif)
 
 ### Cheats
-Pressing "Q" will enable Cheats
-Pressing "1" will add extra lives
-Pressing "2" Will randomly change the size of the ball
+- Pressing "Q" will enable Cheats
+- Pressing "1" will add extra lives
+- Pressing "2" Will randomly change the size of the ball
 
 But beware. We are watching. Do not cheat.
