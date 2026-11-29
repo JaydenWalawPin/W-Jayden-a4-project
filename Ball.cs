@@ -10,7 +10,7 @@ public class Ball
     // Adds connections to other classes
     Player Player = new Player();
     Walls Wall = new Walls();
-    Destructables Destructable = new Destructables();
+
 
     // Ball position
     public Vector2 Ballposition;
@@ -23,6 +23,8 @@ public class Ball
     public int BallRadius = 15;
     // Basically your life system
     public int AmountOfBall = 2;
+    public Boolean IsGameLost = false;
+    public Boolean HasGameBeenWon = false;
 
     public void Update()
     {
@@ -33,6 +35,8 @@ public class Ball
         BouncePlayer();
         BounceWall();
         LostBallCheck();
+        CallGameOver();
+        InitiateGameOver(IsGameLost);
     }
 
     void StartBall(Boolean start) //starting sequence to send ball
@@ -45,9 +49,8 @@ public class Ball
 
             //draws ball
             Draw.LineSize = 1;
-            Draw.LineColor = Color.Red;
-            Draw.LineColor = Color.Red;
-            Draw.FillColor = Color.Red;
+            Draw.SetLineColor(0, 90, 156);
+            Draw.SetFillColor(0, 90, 156);
             Draw.Circle(Ballposition, BallRadius);
 
             if (Input.IsMouseButtonPressed(MouseButton.Left) == true)
@@ -63,12 +66,28 @@ public class Ball
         }
     }
 
+    void CallGameOver()
+    {
+        if (AmountOfBall == 0 && HasGameBeenWon == false) { IsGameLost = true; }
+    }
+    public void InitiateGameOver(Boolean state)
+    {
+        if (state == true)
+        {
+            Window.ClearBackground(20);
+            Text.Color = Color.Red;
+            Text.Draw("GameOver", 235, 400);
+            Text.Draw("You Missed Some Pieces", 120, 100);
+        }
+    }
+
     void GameBall(Boolean started) //draws ball
     {
         if (started == true)
         {
             //draws ball
-            Draw.FillColor = Color.Red;
+            Draw.SetLineColor(0, 90, 156);
+            Draw.SetFillColor(0, 90, 156);
             Draw.Circle(Ballposition, BallRadius);
         }
     }

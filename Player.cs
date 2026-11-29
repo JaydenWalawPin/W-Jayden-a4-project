@@ -28,8 +28,8 @@ public class Player
         position.Y = Input.GetMouseY();
         // Folow Mouse vertically
         Draw.LineSize = 1;
-        Draw.LineColor = Color.Black;
-        Draw.FillColor = Color.Black;
+        Draw.SetLineColor(27, 54, 93);
+        Draw.SetFillColor(27, 54, 93);
         Draw.Capsule(position.X - 30, 700, position.X + 30, 700, 20);
     }
 
